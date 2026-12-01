@@ -305,8 +305,7 @@
     <div class="viewer-stage">
       <model-viewer
         id="viewer"
-        src="res-block.glb"
-        ios-src="res-block.usdz"
+        id="mv"
         alt="مدل سه‌بعدی یک بلوک از مجتمع مسکونی شمال؛ ساختمان روی پیلوت با سه طبقهٔ مسکونی، سقف شیب‌دار و ایوان‌های عمیق"
         ar
         ar-modes="webxr scene-viewer quick-look"
@@ -554,6 +553,16 @@
       showError();
     }
   }, 2500);
+})();
+</script>
+
+<script>
+(async()=>{
+  const r = await fetch("../assets/chunks/glb.0.txt");
+  const s = await r.text();
+  const bin = atob(s); const bytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  document.getElementById("mv").src = URL.createObjectURL(new Blob([bytes], {type:"model/gltf-binary"}));
 })();
 </script>
 </body>
